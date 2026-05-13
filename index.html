@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>EVG Fine Check UAE Guide</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#f5f8ff;
+    color:#222;
+    line-height:1.8;
+    overflow-x:hidden;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#0055aa;
+    border-radius:20px;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    position:relative;
+    background:linear-gradient(135deg,#001f4d,#0055aa,#0077ff);
+    color:#fff;
+    padding:120px 20px;
+    text-align:center;
+    overflow:hidden;
+}
+
+header::before{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50%;
+    top:-200px;
+    left:-100px;
+}
+
+header::after{
+    content:'';
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:rgba(255,255,255,0.05);
+    border-radius:50%;
+    bottom:-150px;
+    right:-100px;
+}
+
+header h1{
+    position:relative;
+    font-size:58px;
+    font-weight:700;
+    margin-bottom:25px;
+    z-index:2;
+    animation:fadeDown 1s ease;
+}
+
+header p{
+    position:relative;
+    max-width:950px;
+    margin:auto;
+    font-size:20px;
+    z-index:2;
+    animation:fadeUp 1s ease;
+}
+
+/* ===== LINKS ===== */
+
+.highlight a{
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    position:relative;
+    transition:0.3s;
+}
+
+.highlight a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-4px;
+    width:0%;
+    height:2px;
+    background:#fff;
+    transition:0.4s;
+}
+
+.highlight a:hover::after{
+    width:100%;
+}
+
+.highlight a:hover{
+    color:#d8ecff;
+}
+
+/* ===== CONTAINER ===== */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:70px auto;
+}
+
+/* ===== CARDS ===== */
+
+.card{
+    background:#fff;
+    padding:40px;
+    margin-bottom:35px;
+    border-radius:24px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+    transition:0.4s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:0;
+    width:6px;
+    height:100%;
+    background:linear-gradient(to bottom,#0077ff,#004080);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+}
+
+h2{
+    font-size:34px;
+    color:#003366;
+    margin-bottom:18px;
+    font-weight:700;
+}
+
+h3{
+    font-size:24px;
+    color:#0055aa;
+    margin:25px 0 10px;
+}
+
+p{
+    font-size:17px;
+    color:#555;
+    margin-bottom:15px;
+}
+
+/* ===== LISTS ===== */
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+}
+
+ul li{
+    margin-bottom:12px;
+    color:#444;
+    transition:0.3s;
+}
+
+ul li:hover{
+    transform:translateX(5px);
+    color:#0055aa;
+}
+
+/* ===== BUTTON ===== */
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:16px 34px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#0077ff,#0055aa);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    letter-spacing:0.5px;
+    position:relative;
+    overflow:hidden;
+    transition:0.4s ease;
+    box-shadow:0 10px 20px rgba(0,85,170,0.25);
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.25);
+    transition:0.5s;
+}
+
+.btn:hover::before{
+    left:100%;
+}
+
+.btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 18px 35px rgba(0,85,170,0.4);
+    background:linear-gradient(135deg,#0055aa,#003366);
+}
+
+/* ===== FAQ ===== */
+
+.faq-item{
+    background:#f7fbff;
+    border-radius:14px;
+    margin-bottom:18px;
+    padding:18px 20px;
+    transition:0.3s;
+    border:1px solid #e2ecff;
+}
+
+.faq-item:hover{
+    background:#eef5ff;
+}
+
+.faq-question{
+    font-size:18px;
+    font-weight:600;
+    color:#003366;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.faq-question::after{
+    content:'+';
+    font-size:22px;
+    transition:0.3s;
+}
+
+.faq-item.active .faq-question::after{
+    transform:rotate(45deg);
+}
+
+.faq-answer{
+    display:none;
+    margin-top:12px;
+    color:#555;
+    font-size:16px;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    background:#001a3d;
+    color:#fff;
+    text-align:center;
+    padding:35px 20px;
+    margin-top:80px;
+}
+
+footer p{
+    color:#d6e6ff;
+}
+
+/* ===== ANIMATIONS ===== */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:768px){
+
+    header{
+        padding:90px 20px;
+    }
+
+    header h1{
+        font-size:36px;
+    }
+
+    header p{
+        font-size:17px;
+    }
+
+    .card{
+        padding:28px;
+    }
+
+    h2{
+        font-size:28px;
+    }
+
+    h3{
+        font-size:21px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>How to Check Fines on Emirates ID Using EVG Website</h1>
+
+    <p>
+        Learn how to perform an 
+        <span class="highlight">
+            <a href="https://evgfinecheck.ae/" target="_blank">
+                evg fine check
+            </a>
+        </span>, 
+
+        <span class="highlight">
+            <a href="https://evgfinecheck.ae/abu-dhabi-fine-check-evg/" target="_blank">
+                evg fine check abu dhabi
+            </a>
+        </span>, and 
+
+        <span class="highlight">
+            <a href="https://evgfinecheck.ae/evg-fine-check-sharjah/" target="_blank">
+                evg fine sharjah
+            </a>
+        </span>
+
+        quickly using the official EVG portal.
+    </p>
+
+    
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>What is EVG?</h2>
+
+        <p>
+            Emirates Vehicle Gate (EVG) is a trusted online platform that offers traffic and vehicle-related services across the UAE.
+        </p>
+
+        <ul>
+            <li>Check traffic fines online</li>
+            <li>Renew vehicle registration</li>
+            <li>Access driving records</li>
+            <li>Pay penalties securely</li>
+            <li>Manage vehicle information</li>
+        </ul>
+    </div>
+
+    <div class="card">
+
+        <h2>Why Use EVG Fine Check?</h2>
+
+        <p>
+            The EVG system provides residents with a fast and secure way to verify traffic fines online without visiting traffic offices physically.
+        </p>
+
+        <ul>
+            <li>24/7 online access</li>
+            <li>Secure payment gateway</li>
+            <li>Quick Emirates ID search</li>
+            <li>Updated violation records</li>
+            <li>User-friendly experience</li>
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>How to Perform EVG Fine Check Using Emirates ID</h2>
+
+        <h3>Step 1: Visit EVG Website</h3>
+        <p>Open the official EVG portal using your browser.</p>
+
+        <h3>Step 2: Open Traffic Fines Section</h3>
+        <p>Select the “Traffic Fines” option from the homepage.</p>
+
+        <h3>Step 3: Choose Emirates ID Search</h3>
+        <p>Select Emirates ID as the search method.</p>
+
+        <h3>Step 4: Enter Emirates ID</h3>
+        <p>Provide your correct Emirates ID number.</p>
+
+        <h3>Step 5: Complete Verification</h3>
+        <p>Verify the CAPTCHA if required.</p>
+
+        <h3>Step 6: View Fine Details</h3>
+        <p>You can now view violations, payment status, and black points.</p>
+
+    </div>
+
+    <div class="card">
+
+        <h2>EVG Fine Check Abu Dhabi</h2>
+
+        <p>
+            The 
+            <strong>evg fine check abu dhabi</strong> 
+            service allows drivers to monitor violations easily.
+        </p>
+
+        <ul>
+            <li>Parking penalties</li>
+            <li>Speeding violations</li>
+            <li>Seatbelt fines</li>
+            <li>Phone usage violations</li>
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>EVG Fine Sharjah</h2>
+
+        <p>
+            Sharjah drivers can use 
+            <strong>evg fine sharjah</strong> 
+            services to verify fines instantly online.
+        </p>
+
+        <ul>
+            <li>Vehicle renewal support</li>
+            <li>Updated violation records</li>
+            <li>Online payments</li>
+            <li>Black points management</li>
+        </ul>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                Can I pay fines online through EVG?
+            </div>
+
+            <div class="faq-answer">
+                Yes, EVG supports secure online payments using debit and credit cards.
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                Is EVG available in Sharjah and Abu Dhabi?
+            </div>
+
+            <div class="faq-answer">
+                Yes, EVG services are available across all UAE emirates.
+            </div>
+
+        </div>
+
+        <div class="faq-item">
+
+            <div class="faq-question">
+                What details are needed for EVG fine check?
+            </div>
+
+            <div class="faq-answer">
+                Users can search using Emirates ID, traffic file number, or vehicle plate details.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>
+        © 2026 EVG Fine Check Guide | Designed With Modern UI/UX
+    </p>
+</footer>
+
+<script>
+
+const faqItems = document.querySelectorAll(".faq-item");
+
+faqItems.forEach(item => {
+
+    const question = item.querySelector(".faq-question");
+
+    question.addEventListener("click", () => {
+
+        item.classList.toggle("active");
+
+        const answer = item.querySelector(".faq-answer");
+
+        if(answer.style.display === "block"){
+            answer.style.display = "none";
+        } else {
+            answer.style.display = "block";
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
